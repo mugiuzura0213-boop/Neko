@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Architectural Elegance - 邸宅の美学</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap');
+        body { font-family: 'Noto Sans JP', sans-serif; background-color: #f8f9fa; }
+        .hero-gradient { background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.5)); }
+        .image-placeholder { background: #e2e8f0; display: flex; align-items: center; justify-content: center; min-height: 300px; border-radius: 0.75rem; overflow: hidden; position: relative; }
+        .spinner { border: 4px solid rgba(0, 0, 0, 0.1); width: 36px; height: 36px; border-radius: 50%; border-left-color: #09f; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        .loading-overlay { position: absolute; inset: 0; background: rgba(255,255,255,0.8); display: flex; flex-direction: column; align-items: center; justify-content: center; z-index: 10; display: none; }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 bg-white/80 backdrop-blur-md border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+            <h1 class="text-2xl font-light tracking-widest uppercase">The House</h1>
+            <div class="hidden md:flex space-x-8 text-sm font-medium">
+                <a href="#exterior" class="hover:text-gray-500 transition">Exterior</a>
+                <a href="#interior" class="hover:text-gray-500 transition">Interior</a>
+                <a href="#concept" class="hover:text-gray-500 transition">Concept</a>
+                <a href="#visualize" class="bg-black text-white px-4 py-2 rounded-full hover:bg-gray-800 transition">AI Visualize</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div id="hero-image-container" class="absolute inset-0 z-0">
+            <div class="image-placeholder h-full w-full rounded-none">
+                <img id="hero-img" src="" alt="Modern House Exterior" class="w-full h-full object-cover hidden">
+                <div id="hero-loader" class="flex flex-col items-center">
+                    <div class="spinner mb-4"></div>
+                    <p class="text-gray-500">建築の美を生成中...</p>
+                </div>
+            </div>
+        </div>
+        <div class="relative z-10 text-center text-white px-4">
+            <h2 class="text-5xl md:text-7xl font-bold mb-6 drop-shadow-lg text-white">静寂と光の邸宅</h2>
+            <p class="text-xl md:text-2xl font-light mb-8 max-w-2xl mx-auto drop-shadow-md text-gray-100">
+                無駄を削ぎ落としたミニマリズムと、自然光が織りなす極上の居住空間。
+            </p>
+            <button onclick="scrollToVisualize()" class="border-2 border-white px-8 py-3 rounded-full hover:bg-white hover:text-black transition duration-300 font-bold">
+                空間を体感する
+            </button>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <main class="max-w-7xl mx-auto px-6 py-24 space-y-32">
+        
+        <!-- Concept Section -->
+        <section id="concept" class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-blue-600 font-bold tracking-tighter uppercase text-sm">Our Concept</span>
+                <h3 class="text-4xl font-bold mt-2 mb-6 leading-tight">建築が語る、<br>新しい生活の哲学。</h3>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    家は単なる「箱」ではありません。それは、住まう人の感性を映し出し、日々の営みを豊かに彩る舞台です。
+                    私たちは、構造の力強さと細部の繊細さを両立させ、永く愛される建築を目指しました。
+                </p>
+                <ul class="space-y-4">
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle mt-1 text-green-500"></i>
+                        <span>自然との境界を曖昧にする、大胆な開口部</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle mt-1 text-green-500"></i>
+                        <span>断熱性と意匠性を両立させた最新素材</span>
+                    </li>
+                    <li class="flex items-start space-x-3">
+                        <i class="fas fa-check-circle mt-1 text-green-500"></i>
+                        <span>生活動線を極限まで効率化したスマートな間取り</span>
+                    </li>
+                </ul>
+            </div>
+            <div class="image-placeholder" id="concept-img-container">
+                <img id="concept-img" src="" alt="House Detail Concept" class="w-full h-full object-cover hidden">
+                <div class="spinner"></div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="interior">
+            <div class="text-center mb-16">
+                <h3 class="text-3xl font-bold mb-4">空間のディテール</h3>
+                <p class="text-gray-500">光、素材、そして空気感。一つひとつの部屋に込められたこだわり。</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="space-y-4">
+                    <div class="image-placeholder h-80" id="living-img-container">
+                        <img id="living-img" src="" alt="Living Room Interior" class="w-full h-full object-cover hidden">
+                        <div class="spinner"></div>
+                    </div>
+                    <h4 class="text-xl font-bold uppercase">Living Room</h4>
+                    <p class="text-sm text-gray-500">吹き抜けが開放感をもたらす、家族が集う中心の広間。</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="image-placeholder h-80" id="kitchen-img-container">
+                        <img id="kitchen-img" src="" alt="Kitchen Design" class="w-full h-full object-cover hidden">
+                        <div class="spinner"></div>
+                    </div>
+                    <h4 class="text-xl font-bold uppercase">Kitchen & Dining</h4>
+                    <p class="text-sm text-gray-500">料理をクリエイティブにする、機能美を追求したキッチン。</p>
+                </div>
+                <div class="space-y-4">
+                    <div class="image-placeholder h-80" id="bedroom-img-container">
+                        <img id="bedroom-img" src="" alt="Master Bedroom" class="w-full h-full object-cover hidden">
+                        <div class="spinner"></div>
+                    </div>
+                    <h4 class="text-xl font-bold uppercase">Bedroom</h4>
+                    <p class="text-sm text-gray-500">究極の休息を提供する、落ち着いた色彩の寝室。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AI Visualization Interaction -->
+        <section id="visualize" class="bg-gray-900 rounded-3xl p-10 md:p-20 text-white overflow-hidden relative">
+            <div class="relative z-10 max-w-2xl">
+                <h3 class="text-4xl font-bold mb-6">理想の家を具現化する</h3>
+                <p class="text-gray-400 mb-8 leading-relaxed">
+                    AIを使用して、あなたが想像する理想の空間を生成します。外観のデザイン、インテリアの雰囲気、夕暮れのライトアップなど、キーワードを入力してください。
+                </p>
+                
+                <div class="flex flex-col space-y-4">
+                    <input type="text" id="ai-prompt" 
+                        class="bg-white/10 border border-white/20 px-6 py-4 rounded-xl focus:outline-none focus:ring-2 focus:ring-white/50 text-white placeholder-gray-500" 
+                        placeholder="例: 夕暮れ時のモダンな平屋、水盤のある中庭...">
+                    <button id="generate-btn" class="bg-white text-black font-bold py-4 rounded-xl hover:bg-gray-200 transition flex items-center justify-center space-x-2">
+                        <i class="fas fa-magic"></i>
+                        <span>建築ビジュアルを生成</span>
+                    </button>
+                </div>
+            </div>
+            
+            <div id="ai-result-container" class="mt-12 h-[400px] rounded-2xl overflow-hidden relative border border-white/10 bg-black/50">
+                <div id="ai-result-placeholder" class="h-full flex flex-col items-center justify-center text-gray-500">
+                    <i class="fas fa-image text-4xl mb-4"></i>
+                    <p>こちらに生成されたイメージが表示されます</p>
+                </div>
+                <img id="ai-result-img" class="w-full h-full object-cover hidden">
+                <div id="ai-loader" class="loading-overlay">
+                    <div class="spinner mb-4 border-gray-200"></div>
+                    <p class="text-black font-bold">建築パースをレンダリング中...</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-gray-200 py-12 text-center text-gray-400 text-sm">
+        <p>&copy; 2026 The House Architectural Design. All Rights Reserved.</p>
+        <div class="mt-4 flex justify-center space-x-6">
+            <a href="#" class="hover:text-black transition">Instagram</a>
+            <a href="#" class="hover:text-black transition">Pinterest</a>
+            <a href="#" class="hover:text-black transition">LinkedIn</a>
+        </div>
+    </footer>
+
+    <script>
+        const apiKey = ""; // 実行環境から提供されます
+
+        function scrollToVisualize() {
+            document.getElementById('visualize').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Exponential backoff fetch helper
+        async function fetchWithRetry(url, options, maxRetries = 5) {
+            let delay = 1000;
+            for (let i = 0; i <= maxRetries; i++) {
+                try {
+                    const response = await fetch(url, options);
+                    if (response.ok) return await response.json();
+                    
+                    // If we reached max retries, throw error
+                    if (i === maxRetries) throw new Error(`Fetch failed after ${maxRetries} retries`);
+                } catch (err) {
+                    if (i === maxRetries) throw err;
+                }
+                
+                // Wait for exponential delay
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+            }
+        }
+
+        async function generateImage(prompt, elementId, containerId) {
+            const container = document.getElementById(containerId);
+            const img = document.getElementById(elementId);
+            const loader = container.querySelector('.spinner, #hero-loader, .loading-overlay');
+
+            const payload = {
+                instances: { prompt: prompt },
+                parameters: { sampleCount: 1 }
+            };
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`;
+
+            try {
+                const data = await fetchWithRetry(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                
+                if (data.predictions && data.predictions[0].bytesBase64Encoded) {
+                    const imageUrl = `data:image/png;base64,${data.predictions[0].bytesBase64Encoded}`;
+                    img.src = imageUrl;
+                    img.classList.remove('hidden');
+                    if (loader) loader.style.display = 'none';
+                    const placeholder = container.querySelector('#ai-result-placeholder');
+                    if (placeholder) placeholder.classList.add('hidden');
+                } else {
+                    throw new Error("Invalid response format");
+                }
+            } catch (error) {
+                console.error("Error generating image:", error);
+                if (loader) {
+                    const p = loader.querySelector('p');
+                    if (p) p.innerText = "生成エラー。リロードしてください。";
+                }
+            }
+        }
+
+        // 初期画像の生成
+        window.onload = () => {
+            generateImage("Ultra-modern luxury house architecture, minimalist design, large glass walls, sunset lighting, architectural photography, hyper-realistic, 8k", "hero-img", "hero-image-container");
+            generateImage("Close up of modern architectural materials, concrete and wood textures, natural shadows, minimalist aesthetic", "concept-img", "concept-img-container");
+            generateImage("Interior of a modern luxury living room, high ceilings, large windows with garden view, minimalist furniture, soft natural light", "living-img", "living-img-container");
+            generateImage("Modern designer kitchen, marble island, dark wood cabinets, sleek built-in appliances, clean and organized", "kitchen-img", "kitchen-img-container");
+            generateImage("Minimalist master bedroom with floor to ceiling windows, morning soft light, luxury bedding, neutral tones, peaceful atmosphere", "bedroom-img", "bedroom-img-container");
+        };
+
+        // ユーザープロンプトによる生成
+        document.getElementById('generate-btn').addEventListener('click', async () => {
+            const promptInput = document.getElementById('ai-prompt');
+            const prompt = promptInput.value.trim();
+            const loader = document.getElementById('ai-loader');
+            const placeholder = document.getElementById('ai-result-placeholder');
+            const img = document.getElementById('ai-result-img');
+
+            if (!prompt) return;
+
+            loader.style.display = 'flex';
+            placeholder.classList.add('hidden');
+            img.classList.add('hidden');
+
+            const fullPrompt = `Architectural visualization of: ${prompt}, professional architectural photography, high resolution, highly detailed, realistic lighting`;
+
+            try {
+                const data = await fetchWithRetry(`https://generativelanguage.googleapis.com/v1beta/models/imagen-4.0-generate-001:predict?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        instances: { prompt: fullPrompt },
+                        parameters: { sampleCount: 1 }
+                    })
+                });
+
+                if (data.predictions && data.predictions[0].bytesBase64Encoded) {
+                    img.src = `data:image/png;base64,${data.predictions[0].bytesBase64Encoded}`;
+                    img.classList.remove('hidden');
+                } else {
+                    placeholder.classList.remove('hidden');
+                }
+            } catch (error) {
+                placeholder.classList.remove('hidden');
+                placeholder.innerHTML = "<p class='text-red-500'>生成に失敗しました。時間をおいてお試しください。</p>";
+            } finally {
+                loader.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
